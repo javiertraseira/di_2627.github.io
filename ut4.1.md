@@ -2,19 +2,28 @@
 
 ## Hojas de estilo CSS
 
-Las hojas de estilos aparecieron poco después que el lenguaje de etiquetas SGML, alrededor del año 1970. Desde la creación de SGML, se observó la necesidad de definir un mecanismo que permitiera aplicar de forma consistente diferentes estilos a los documentos electrónicos.
+Las **hojas de estilo CSS** (Cascading Style Sheets, hojas de estilo en cascada) son un lenguaje utilizado para definir la presentación visual de documentos escritos en lenguajes de marcado, como HTML y XML.
 
-El gran impulso de los lenguajes de hojas de estilos se produjo con el boom de Internet y el crecimiento exponencial del lenguaje HTML. La guerra de navegadores y la falta de un estándar para la definición de los estilos dificultaban la creación de documentos con la misma apariencia en diferentes navegadores.
+CSS permite separar el contenido de un documento de su apariencia visual, facilitando la definición de colores, fuentes, tamaños, márgenes, bordes y la distribución de los elementos de una página web.
 
-El organismo **W3C** (*World Wide Web Consortium*), encargado de crear todos los estándares relacionados con la web, propuso la creación de un lenguaje de hojas de estilos específico para el lenguaje HTML llamado **CSS** (*Cascade Style Sheet*).
+El origen de CSS se remonta a 1994, cuando Håkon Wium Lie propuso un mecanismo para aplicar estilos a los documentos HTML. Hasta entonces, el diseño de las páginas web dependía en gran medida de las etiquetas HTML y de características específicas de los navegadores, lo que dificultaba mantener una apariencia uniforme.
 
-A finales de 1996, el W3C publicó la primera recomendación oficial, conocido como CSS nivel 1. Desde 2011, la versión de CSS que rige y que tardó en desarrollarse más de 10 años es la CSS3.
+El organismo **W3C** (World Wide Web Consortium), encargado de desarrollar numerosos estándares de la Web, impulsó la estandarización de CSS para facilitar la creación de páginas web con una presentación consistente en diferentes navegadores.
 
-En **CSS3** la W3C dispuso de nuevas funcionalidades como una gama de colores y fondos mucho más amplia, los media, bordes con imágenes y degradados, cajas y textos con sombras, esquinas o bordes redondeadas, consultas de medios, diseño de cuadrículas, espacios de nombres y el uso de diseños de múltiples columnas.
+En diciembre de 1996 se publicó la primera recomendación oficial, conocida como **CSS1**, que permitía controlar aspectos básicos como fuentes, colores y márgenes.
 
-CSS3 tiene tantas funcionalidades nuevas o mejoradas que trajo consigo la casi desaparición absoluta de CSS1 y CSS2, así como la división del código en módulos. Sin embargo, al principio todas estas funcionalidades nuevas no sirvieron de mucho ya que los principales navegadores web más usados tardaron mucho en ofrecer soporte para la tercera versión de CSS, por lo cual a veces presentan problemas aún hoy en día.
+Posteriormente, **CSS2**, publicado en 1998, amplió estas posibilidades incorporando mecanismos de posicionamiento de elementos, estilos específicos para diferentes medios y nuevas propiedades visuales. 
 
-A pesar de todo lo que se puede hacer con este lenguaje de diseño gráfico, aún se presentan importantes limitaciones. La W3C ya está trabajando en CSS4.
+A partir de CSS3, el lenguaje comenzó a evolucionar mediante módulos independientes, cada uno dedicado a un conjunto de funcionalidades.
+Esta evolución permitió incorporar características como:
+
+- Bordes redondeados, sombras y degradados. Gestión de fondos y tipografías.
+- Transiciones, transformaciones y animaciones.
+- Diseños flexibles mediante Flexbox o mediante cuadrícula mediante CSS Grid.
+- Media queries para adaptar la presentación a diferentes dispositivos.
+
+Actualmente no existe una versión única y cerrada de **CSS3** ni una versión global denominada CSS4. Cada módulo evoluciona de manera independiente, incorporando nuevas funcionalidades y alcanzando diferentes niveles de especificación.
+
 
 | **CSS1**   | 1996 | Propiedades de fuente, colores, alineación, etc...      |
 |------------|------|---------------------------------------------------------|
