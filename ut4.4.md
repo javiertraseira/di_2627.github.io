@@ -716,35 +716,33 @@ Los checks y radio buttons predeterminados del navegador se reemplazan con la ay
 
 ![](media/checkradios_bootstrap.png)
 
-### Formulario en ventana toast
+### Formulario en ventana modal
 
-A continuación, se muestra un ejemplo completo de un formulario integrado dentro de una ventana emergente (*toast*) de Bootstrap. En este caso, el toast contiene un formulario de acceso con dos campos y está identificado mediante el id *toastForm*:
+Bootstrap permite mostrar formularios y otros contenidos dentro de ventanas modales, que aparecen superpuestas sobre la interfaz principal y requieren la interacción del usuario antes de continuar.
 
 ```html
-<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
-    <div id="toastForm" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
-        <div class="toast-header">
-            <strong class="me-auto">Acceso</strong>
-            <small>Formulario</small>
-            <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
-        </div>
+<button class="btn btn-primary" data-bs-toggle="modal"
+        data-bs-target="#modalAcceso">
+    Iniciar sesión
+</button>
 
-        <div class="toast-body">
-            <form id="loginForm">
-                <div class="mb-2">
-                    <label for="email" class="form-label">Correo</label>
-                    <input type="email" class="form-control" id="email" required>
-                </div>
+<div class="modal fade" id="modalAcceso" tabindex="-1"
+     aria-labelledby="tituloModal" aria-hidden="true">
 
-                <div class="mb-2">
-                    <label for="password" class="form-label">Contraseña</label>
-                    <input type="password" class="form-control" id="password" required>
-                </div>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
 
-                <button type="submit" class="btn btn-success w-100 mt-2">
-                    Enviar
+            <div class="modal-header">
+                <h5 class="modal-title" id="tituloModal">Acceso</h5>
+                <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Cerrar">
                 </button>
-            </form>
+            </div>
+
+            <div class="modal-body">
+                <!-- Formulario de la diapositiva 51 -->
+            </div>
+
         </div>
     </div>
 </div>
@@ -753,11 +751,15 @@ A continuación, se muestra un ejemplo completo de un formulario integrado dentr
 ### Validaciones
 
 La validación de formularios puede hacerse de forma estándar mediante el propio **HTML5**. Esto se realiza mediante el uso de atributos de validación en los elementos del formulario. Para ello podremos utilizar en los campos las siguientes propiedades:
-- **required**: Especifica si un campo de formulario debe completarse antes de que se pueda enviar el formulario.
-- **minlength** y **maxlength**: Especifican la longitud mínima y máxima de los datos de texto 
-- **min** y **max** : Valores mínimo y máximo de los tipos de entrada numéricos.
-- **type**: Especifica si los datos deben ser un número, una dirección de correo electrónico o algún otro tipo de preajuste específico.
-- **pattern**: Especifica una expresión regular que define un patrón que los datos que se introduzcan deben seguir.
+
+| Atributo | Función |
+|----------|---------|
+| `required` | Campo obligatorio. |
+| `minlength`, `maxlength` | Longitud mínima y máxima del texto. |
+| `min`, `max` | Valores mínimo y máximo. |
+| `step` | Incremento permitido en valores numéricos. |
+| `type` | Tipo de dato esperado. |
+| `pattern` | Patrón definido mediante una expresión regular. |
 
 ### invalid-feedback
 
@@ -839,6 +841,9 @@ Tailwind proporciona clases de bajo nivel que se pueden combinar para crear prá
 
 ![](media/tailwind.png)
 
+### Bootstrap vs Tailwind
+
+
 | Aspecto                  | Bootstrap                              | Tailwind                                   |
 |--------------------------|----------------------------------------|--------------------------------------------|
 | Enfoque                  | Componentes listos                     | Utilidades para construir                  |
@@ -846,23 +851,61 @@ Tailwind proporciona clases de bajo nivel que se pueden combinar para crear prá
 | Curva de aprendizaje     | Baja                                   | Media (hay que aprender naming)            |
 | Tamaño final del CSS     | Más pesado                             | Optimizado                                 |
 | Componentes              | Incluidos (botones, modales, etc.)     | No incluidos (hay que crearlos)            |
+| Responsive               | Clases y cuadrícula de 12 columnas.    | Variantes responsive, Flexbox y CSS Grid.  |
 
-- Bootstrap es como comprar muebles ya montados en IKEA → rápidos de usar, pero todos se parecen.
-- Tailwind es como tener un juego de piezas de LEGO → puedes construir lo que quieras, pero requiere más tiempo y creatividad.
+- **Bootstrap** es como comprar muebles ya montados en IKEA → rápidos de usar, pero todos se parecen.
+- **Tailwind** es como tener un juego de piezas de LEGO → puedes construir lo que quieras, pero requiere más código.
 
-Para usar Tailwind en un proyecto hay varias opciones:
-Con CDN (modo rápido para pruebas o prototipos)
+### Clases principales
 
-Simplemente enlazamos Tailwind en el *\<head>*
+| Categoría | Clases principales | Ejemplo / Descripción |
+|-----------|--------------------|-----------------------|
+| **Colores** | `bg-blue-500`, `bg-red-200`, `text-green-600` | Fondo azul, fondo rojo claro, texto verde. |
+| **Tipografía** | `text-sm`, `text-xl`, `font-bold`, `italic`, `text-center` | Texto pequeño, grande, en negrita, en cursiva y centrado. |
+| **Espaciado** | `p-4`, `px-6`, `py-2`, `m-4`, `mt-8` | Padding de 1 rem, padding horizontal de 1,5 rem, padding vertical de 0,5 rem, margen de 1 rem y margen superior de 2 rem. |
+| **Tamaño** | `w-1/2`, `w-full`, `h-10`, `h-screen` | Ancho del 50 %, ancho completo, altura de 2,5 rem y altura del viewport. |
+| **Bordes** | `border`, `border-2`, `border-gray-400` | Borde de 1 px, borde de 2 px y borde gris. |
+| **Redondeado** | `rounded-sm`, `rounded-lg`, `rounded-full` | Diferentes grados de redondeado de esquinas. |
+
+| Categoría | Clases principales | Ejemplo / Descripción |
+|-----------|--------------------|-----------------------|
+| **Flexbox** | `flex`, `flex-col`, `justify-center`, `justify-between`, `items-center` | Contenedor Flexbox, dirección en columna, centrado y distribución en el eje principal, centrado en el eje transversal. |
+| **Grid** | `grid`, `grid-cols-2`, `grid-cols-3`, `gap-4` | Contenedor Grid, 2 columnas, 3 columnas y separación entre elementos. |
+| **Texto / Fondo hover** | `hover:bg-blue-700`, `hover:text-red-500` | Cambia el color de fondo o del texto al pasar el cursor. |
+| **Sombras y efectos** | `shadow-sm`, `shadow-md`, `shadow-lg`, `opacity-50` | Sombras pequeñas, medianas y grandes, y opacidad del 50 %. |
+| **Otras utilidades** | `hidden`, `block`, `inline-block`, `overflow-hidden`, `cursor-pointer` | Ocultar, mostrar en bloque, mostrar en bloque en línea, ocultar el desbordamiento y cursor de mano. |
+
+### Diseño responsive y breakpoints
+
+Tailwind CSS sigue también la filosofía **Mobile First**.
+
+Las clases sin prefijo se aplican a todos los tamaños de pantalla, mientras que los prefijos responsive permiten modificar los estilos a partir de determinados breakpoints
+
+| Breakpoint | Tailwind CSS | Bootstrap |
+|------------|-------------:|----------:|
+| `sm`       | 640 px       | 576 px    |
+| `md`       | 768 px       | 768 px    |
+| `lg`       | 1024 px      | 992 px    |
+| `xl`       | 1280 px      | 1200 px   |
+| `2xl` / `xxl` | 1536 px   | 1400 px   |
+
+
+### Utilización
+
+Para usar Tailwind en un proyecto hay varias opciones.
+
+La forma más sencilla de comenzar a utilizar Tailwind CSS 4 es mediante *Play CDN*, que permite experimentar con sus clases directamente desde un documento HTML, sin instalar herramientas adicionales.
 
 ```html
-<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 ```
 
-- Instalación con Node.js (modo profesional)
+Para proyectos reales, Tailwind puede integrarse mediante herramientas como Vite, PostCSS o su propia interfaz de línea de comandos (CLI). Para la instalación con Node.js (modo profesional):
     - Se instala con *npm install -D tailwindcss*
     - Se configura el archivo *tailwind.config.js*
     - Tailwind genera el CSS final con las clases realmente utilizadas (optimización).
+
+### Ejemplos prácticos
 
 Un botón en Tailwind se podría definir de la siguiente forma:
 
@@ -872,9 +915,21 @@ Un botón en Tailwind se podría definir de la siguiente forma:
 </button>
 ```
 
-        bg-green-500 → fondo verde
-        hover:bg-green-700 → cambia al pasar el ratón
-        text-white → texto blanco
-        font-bold → texto en negrita
-        py-2 px-4 → padding vertical y horizontal
-        rounded → esquinas redondeadas
+- bg-green-500 → fondo verde
+- hover:bg-green-700 → cambia al pasar el ratón
+- text-white → texto blanco
+- font-bold → texto en negrita
+- py-2 px-4 → padding vertical y horizontal
+- rounded → esquinas redondeadas
+
+Tailwind permite aplicar estilos de manera condicional mediante prefijos denominados **variantes**.
+
+```html
+<button class="bg-blue-700 text-white rounded-lg px-4 py-2
+         hover:bg-blue-800 
+         focus-visible:ring-2 
+         focus-visible:ring-blue-500 
+         disabled:opacity-50"> 
+  Guardar 
+</button>
+```
