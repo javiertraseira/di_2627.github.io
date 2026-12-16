@@ -383,8 +383,15 @@ Su uso permite cambiar rápidamente el tamaño del texto manteniendo una aparien
 
 ![](media/fonts-bs.png)
 
-Otras clases utilizadas en relación al texto:
+Otras clases utilizadas en relación al **texto**:
 
+| Clases | Función |
+|--------|---------|
+| `fw-bold`, `fw-normal`, `fw-light` | Grosor de fuente. |
+| `fst-italic` | Texto en cursiva. |
+| `text-start`, `text-center`, `text-end` | Alineación. |
+| `text-primary`, `text-danger` | Color del texto. |
+| `text-uppercase`, `text-lowercase` | Transformación del texto. |
 
 ### La clase table
 
@@ -423,6 +430,7 @@ Para que un botón aparezca **activado** o **desactivado** utilizamos las clases
 <button type="button" class="btn btn-lg btn-primary" disabled>Boton primario</button>
 ```
 
+
 ### Imágenes
 
 Las imágenes en Bootstrap se hacen responsive con la clase **.img-fluid**. Esto aplica un **max-width: 100%** y **height: auto** a la imagen para que se escale con el ancho de su elemento padre.
@@ -439,8 +447,8 @@ Las siguientes clases se utilizan para personalizar la apariencia de **imágenes
 
 ```html
     <img src="..." class="rounded" alt="...">
-    <img src="..." class="circle" alt="...">
-    <img src="..." class="thumbnail" alt="...">
+    <img src="..." class="rounded-circle" alt="...">
+    <img src="..." class="img-thumbnail" alt="...">
 ```
 
 ### Tarjeta (card)
@@ -476,15 +484,36 @@ Para insertar un icono se usa la etiqueta \<i> con la clase `bi` y luego *bi-nom
 
 ![](media/bootstrap_icons.png)
 
-### Alertas
+```html
+<button class="btn btn-primary">
+ <i class="bi bi-save" aria-hidden="true"></i> Guardar
+</button>
+```
 
-Las alertas están disponibles para cualquier longitud de texto. Para un estilo adecuado, se pueden usar una de las ocho clases contextuales existentes. Por ejemplo:
+### Alertas (card)
+
+La clase card en Bootstrap 5 es un componente flexible y personalizable que se utiliza para crear contenedores de contenido con un diseño elegante. Es ideal para mostrar información como títulos, texto, imágenes, listas, enlaces y botones de una forma estructurada y estilizada.
 
 ```html
-    <div class="alert alert-primary" role="alert"> Una simple alerta primary </div> 
-    <div class="alert alert-secondary" role="alert"> Una simple alerta secondary </div> 
-    <div class="alert alert-success" role="alert"> Una simple alerta success </div> 
-    <div class="alert alert-danger" role="alert"> Una simple alerta danger</div>
+<div class="alert alert-success" role="alert">
+    <i class="bi bi-check-circle me-2"></i>
+    Los cambios se han guardado correctamente.
+</div>
+
+<div class="alert alert-warning" role="alert">
+    <i class="bi bi-exclamation-triangle me-2"></i>
+    Comprueba los datos antes de continuar.
+</div>
+
+<div class="alert alert-danger" role="alert">
+    <i class="bi bi-exclamation-circle me-2"></i>
+    No se ha podido establecer la conexión.
+</div>
+
+<div class="alert alert-info" role="alert">
+    <i class="bi bi-info-circle me-2"></i>
+    Hay una nueva actualización disponible.
+</div>
 ```
 
 ![](media/alerts_bootstrap.png)
