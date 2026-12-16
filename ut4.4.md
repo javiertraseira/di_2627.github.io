@@ -47,27 +47,30 @@ Actualmente es el segundo Framework frontend de CSS más usado en 2026.
 
 La manera más sencilla de comenzar con *Bootstrap 5* es utilizar un **CDN.** (*Content Delivery Network*), es decir, un servidor donde se alojan todos los archivos de Bootstrap.
 
-Usaremos el CDN de *jsDelivr*, apuntando a la versión 5.3.0 de Boostrap. Agregaremos el siguiente código en nuestro esqueleto de la página HTML principal:
+Usaremos el CDN de *jsDelivr*, incorporando la hoja de estilos de Bootstrap 5 dentro de la etiqueta <head> de nuestro documento HTML:
 
 ```html
-   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" >
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" >
 ```
 💡 Se puede cambiar de versión de la URL según las necesidades.
 
-Para la parte de Javascript también se puede agregar la URL de un CND, pero desde Bootstrap 5 ya no es necesario para funcionalidades básicas.
+Las **ventajas** de utilizar esta forma de cargar Bootstrap son:
 
-Las ventajas de utilizar esta forma de cargar Bootstrap son:
+- No es necesario descargar ni instalar Bootstrap.
+- Reduce la carga de nuestros propios servidores.
+- Permite aprovechar la distribución geográfica de los servidores y la caché del navegador.
+- Facilita la actualización a nuevas versiones del framework.
 
--   Reducir la carga de los servidores propios (importante si utilizamos un hosting compartido con recursos limitados)
--   Facilita que Bootstap 5 quede en caché del navegador y se vuelva a cargar cada vez que se visita una web que lo utilice.
 
-Recordemos que Bootstrap también es un framework que utiliza multitud de complementos de JavaScript para mejorar el comportamiento de los elementos en nuestra página. Además es plenamente compatible con Javascript nativo. 
-Para la parte de Javascript también se puede agregar la URL de un CND, aunque desde Bootstrap 5 ya no es necesario para la mayoría de funciones básicas.
+Bootstrap incorpora complementos JavaScript que proporcionan interactividad a determinados componentes de la interfaz.
 
-El código para JS deberá de añadirse al final de la página HTML, justo antes del cierre de la etiqueta body de la página:
+Desde Bootstrap 5, estos complementos utilizan **JavaScript nativo**, sin necesidad de incorporar la biblioteca *jQuery*.
+
+Utilizaremos el archivo `bootstrap.bundle.min.js`, que incluye tanto el JavaScript de Bootstrap como la biblioteca Popper, utilizada para el posicionamiento de determinados componentes.
+
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+<script src=https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js> </script>
 ```
 
 ## Cuadrícula (Grid)
@@ -76,11 +79,14 @@ Bootstrap incluye un potente sistema de rejillas (grid) para la construcción de
 
 Bootstrap utiliza un modelo de cuadrícula basado en dos tipos de contenedores y una rejilla de hasta **12 columnas**, basada en Flexbox, con varios niveles que resulta muy práctica, y que como veremos podemos alterar cuando nos resulte conveniente.
 
-El sistema de cuadrícula utiliza <u>tres clases</u> CSS principales para crear el diseño necesario: **.container**, **.row** y **.col**. El contenedor cubre el diseño completo, luego las filas y luego las columnas.
+El sistema de cuadrícula utiliza **tres clases CSS** principales para crear el diseño necesario: 
+- **.container** contiene y delimita el espacio de trabajo.
+- **.row** permite agrupar y distribuir las columnas.
+- **.col** define las columnas en las que se distribuye el contenido.
 
 ![](media/bc2e59fb452aa03ae5cedbfb7b61ade4.png)
 
-En el siguiente ejemplo se crea tres columnas de igual ancho en todos los dispositivos usando las clases anteriores. Esas columnas están centradas en la página con el **.container** principal. Debemos utilizar la clase **row** para indicar el comienzo de una fila. Dentro de la fila dispondremos tantos **div** como columnas tenga dicha fila.
+Cuando utilizamos la clase .col sin indicar un tamaño, Bootstrap distribuye automáticamente el espacio disponible de forma equitativa entre las columnas de una fila. En el siguiente ejemplo, las tres columnas ocupan el mismo ancho, independientemente del tamaño de la pantalla.
 
 ```html
     <div class="container"> 
@@ -99,11 +105,11 @@ En el siguiente ejemplo se crea tres columnas de igual ancho en todos los dispos
 
 ![](media/dcf49a2808ff7e847513eef61ed72271.png)
 
-Para indicar el tamaño de columna debemos utilizar la siguiente sintaxis:
-
-    col-\#
-
-El valor del **\#** será uno entre **1 y 12**. El restante del valor indicado será el que debamos de distribuir entre el resto de columnas (sumando 12). Si usáramos *col-auto* el tamaño se ajustaría respecto al contenido del elemento.
+Para indicar el ancho de una columna utilizamos la clase `.col-#`, donde # es un valor comprendido entre 1 y 12:
+- Si las columnas suman 12, ocuparán todo el ancho disponible.
+- Si suman menos de 12, queda espacio libre.
+- Si superan las 12 unidades, las columnas que no caben pasan a la siguiente línea.
+- Si utilizamos `.col-auto`, el ancho se ajusta al contenido del elemento.
 
 ```html
     <div class="container"> 
@@ -124,7 +130,9 @@ El valor del **\#** será uno entre **1 y 12**. El restante del valor indicado s
 
 ### Breakpoints
 
-El sistema de cuadrícula de Bootstrap puede a su vez adaptarse a seis **breakpoints** predeterminados basados en *media queries*:
+El sistema de cuadrícula de Bootstrap puede a su vez adaptarse a seis **breakpoints** predeterminados basados en *media queries* de CSS.
+
+Siguiendo el principio Mobile First, las clases asociadas a un breakpoint se aplican cuando el ancho del viewport alcanza o supera dicho valor. Cuando el tamaño de la pantalla alcanza o supera el breakpoint específico, se aplican los estilos correspondientes. Cuando es menor se apilan por defecto.
 
 ![](media/breakpoints_bootstrap.png)
 
@@ -138,7 +146,12 @@ De esta manera el prefijo de clases cambiará a *col-{breakpoint}* tal y como se
 
 ![](media/2ce1b4a87101d252ec2f699e4d56f4dc.png)
 
-Usando un solo conjunto de clases *.col-sm-\#,* se puede crear un sistema de cuadrícula básico que comience apilado (por defecto) siempre que sea menor que **sm** y tenga la siguiente distribución de dos filas a partir del breakpoint pequeño (sm).
+Es importante distinguir entre el ancho del viewport y el ancho máximo del contenedor, que no coincide:
+
+![](media/viewport_container.png)
+
+Al utilizar las clases `.col-sm-#`, las columnas se distribuyen horizontalmente a partir del breakpoint sm (≥576px). En este ejemplo, para tamaños inferiores a 576px, las columnas ocupan todo el ancho disponible y se apilan verticalmente:
+
 
 ```html
     <div class="container"> 
