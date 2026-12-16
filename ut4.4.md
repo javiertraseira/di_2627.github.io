@@ -14,24 +14,34 @@ Bootstrap combina CSS y JavaScript para estilizar los elementos de una página H
 
 La documentación oficial está disponible en <https://getbootstrap.com/docs/5.3>
 
-![](media/7d6f06c1b29b7b47b3e7fa85e79fac00.png)![](media/1dff958f3fd08966a66844bcf7684baa.jpeg)
+![](media/7d6f06c1b29b7b47b3e7fa85e79fac00.png) ![](media/1dff958f3fd08966a66844bcf7684baa.jpeg)
 
 Bootstrap sigue el concepto de **mobile first**. Esto significa que la preocupación del Framework es primero desarrollar una página que funcione perfectamente en dispositivos móviles y luego en el escritorio.
 
 Bootstrap además está plentamente basado en **Flexbox** y *CSS3*.
 
-Las funciones disponibles en Bootstrap ofrecen una experiencia rica al usuario. Además está plentamente basado en Flexbox y usa las tendencias de diseño del mercado.
+Las funciones disponibles en Bootstrap ofrecen una experiencia rica al usuario. Además, está plenamente basado en Flexbox y usa las tendencias de diseño del mercado.
 
-Actualmente es el Framework frontend de CSS más usado en 2023 (más de un 25%).
+Actualmente es el segundo Framework frontend de CSS más usado en 2026.
 
-Características de **Bootstrap 5**:
+![](media/status_market_bootstrap.png)
 
--   Mobile First: Bootstrap 5 adopta un enfoque "Mobile First", lo que significa que el diseño y la funcionalidad se optimizan primero para dispositivos móviles y luego se escalan para pantallas más grandes.
--   Basado en Flexbox: Utiliza Flexbox como base para su sistema de diseño, proporcionando una mayor flexibilidad y control sobre el diseño.
--   Sistema Grid responsive: Incluye un sistema de cuadrícula responsive que se adapta a diferentes tamaños de pantalla.
--   Variedad de componentes propios: Ofrece una amplia gama de componentes como navbar, card, botones, formularios, etc.
--   Tipografía receptiva: Proporciona una tipografía adaptable según el dispositivo utilizado.
--   Compatibilidad con Javascript nativo y Sass: Es compatible con Javascript nativo y también ofrece soporte para el preprocesador CSS Sass, permitiendo una personalización más avanzada.
+### Características
+
+
+- **Mobile First**: Bootstrap 5 adopta un enfoque "Mobile First", lo que significa que el diseño y la funcionalidad se optimizan primero para dispositivos móviles y luego se escalan para pantallas más grandes.
+
+- **Basado en Flexbox**: Utiliza Flexbox como base para su sistema de diseño, proporcionando una mayor flexibilidad y control sobre el diseño.
+
+- **Sistema Grid responsive**: Incluye un sistema de cuadrícula responsive que se adapta a diferentes tamaños de pantalla.
+
+- **Variedad de componentes propios**: Ofrece una amplia gama de componentes como navbar, card, botones, formularios, etc.
+
+- **Tipografía receptiva**: Proporciona una tipografía adaptable según el dispositivo utilizado.
+
+- **Compatibilidad con Javascript nativo y Sass**: Es compatible con Javascript nativo y también ofrece soporte para el preprocesador CSS Sass, permitiendo una personalización más avanzada.
+
+![](media/html_bootstrap.png)
 
 ## CDN
 
