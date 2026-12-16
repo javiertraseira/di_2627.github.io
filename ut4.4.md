@@ -189,12 +189,12 @@ Se pueden hacer combinaciones según diferentes tamaños (para sm y xl) y así o
 
 ### Contenedor
 
-Ya hemos dicho que el contenedor es el elemento de diseño más básico en Bootstrap y es imprescindible para aplicar nuestro sistema de cuadrícula predeterminado. 
+Los contenedores son los elementos principales de maquetación en Bootstrap. Permiten delimitar, centrar y distribuir el contenido de una interfaz.
 
-El contenedor puede personalizarse de la siguiente forma en su definición:
+Existen tres tipos de contenedores:
 
-- *.container* por defecto establece un *max-width* en cada breakpoint responsive.
-- *.container-fluid*  mantiene el ancho 100% de la ventana siempre.
+- *.container* establece un ancho máximo que varía según el breakpoint.
+- *.container-fluid*  ocupa siempre el 100 % del ancho disponible.
 - *.container-{breakpoint}* mantiene el ancho 100% hasta el breakpoint indicado.
 
 ```html
@@ -242,7 +242,9 @@ Para **anidar** el contenido con la cuadrícula predeterminada, se debe agregar 
 
 Los **gutters** son el padding horizontal entre las columnas, que se utilizan para espaciar y alinear de manera responsive el contenido en el sistema de cuadrícula de Bootstrap.
 
-Las clases **.gx-\#** se pueden usar para controlar los anchos de los gutters horizontales.
+- Las clases **.gx-\#** se pueden usar para controlar los anchos de los gutters horizontales.
+- Las clases **g-#** se usan para separación horizontal y vertical.
+
 
 ```html
     <div class="container px-4"> 
@@ -293,9 +295,32 @@ Y *lados* puede ser:
 
 Por último, el *tamaño* puede variar entre 0 y 5.
 
+Bootstrap usa un sistema de espaciado escalonado basado en rem para definir el margin y el padding entre otros. Cada número en el sistema (0 a 5) corresponde a un valor específico:
+
+| Valor | Equivalencia | Píxeles |
+|:-----:|-------------|--------:|
+| **0** | 0 rem       | 0 px    |
+| **1** | 0,25 rem    | 4 px    |
+| **2** | 0,5 rem     | 8 px    |
+| **3** | 1 rem       | 16 px   |
+| **4** | 1,5 rem     | 24 px   |
+| **5** | 3 rem       | 48 px   |
+
+```html
+<div class="m-3 bg-primary text-white">
+  Este div tiene un margen de 1rem en todos los lados.
+</div>
+```
+
+```html
+<div class="card m-4 p-5 bg-primary text-white">
+  <h5 class="card-title mb-3">Tarjeta con Espaciado</h5>
+</div>
+```
+
 ### Ancho respecto los padres
 
-Podemos utilizar también la clase \w-{25%|50%|75%|100%} para dar soporte al ancho respecto al contenedor padre.
+Podemos utilizar también la clase **\w-{25%|50%|75%|100%}** para dar soporte al ancho respecto al contenedor padre.
 
 Así de esta forma podemos tener:
 
@@ -310,7 +335,7 @@ Así de esta forma podemos tener:
 ![](media/4cb7ssfdfwe4rwe4rsdf6756fghe11.png)
 
 
-### Ocultar elementos
+### Visibilidad de elementos
 
 Con la clase \d-{tamaño}-{none|block} podemos mostrar u ocultar elementos que indiquemos para ciertos tamaños.
 
@@ -331,7 +356,10 @@ Con la clase \d-{tamaño}-{none|block} podemos mostrar u ocultar elementos que i
 
 ### Alineación: align-content
 
-Bootstrap trae también la posibilidad de alinear las columnas en forma vertical con las regla de estilo que provee **Flexbox** CSS en el que está basado, el **align-content**.
+Bootstrap permite alinear los elementos de un contenedor Flexbox mediante las clases:
+- align-items-*: alinea los elementos respecto al eje transversal.
+- align-content-*: distribuye las diferentes líneas cuando existe un contenedor Flexbox multilínea con espacio adicional en el eje transversal.
+
 
 ![](media/b3681310a4804be679a16275e5eb5975.jpeg)
 ![](media/d0688bf8d1525eab6e76ced7e83ef334.jpeg)
@@ -354,6 +382,9 @@ Estas clases (fs-1 a fs-6) aplican tamaños de fuente predefinidos organizados e
 Su uso permite cambiar rápidamente el tamaño del texto manteniendo una apariencia coherente en toda la interfaz.
 
 ![](media/fonts-bs.png)
+
+Otras clases utilizadas en relación al texto:
+
 
 ### La clase table
 
