@@ -566,21 +566,24 @@ Si eliminamos el *navbar-expand* tendremos un menú de navegación siempre en ve
 Para crear **submenús desplegables** dentro de un elemento de la barra de navegación indicaremos que el elemento es dropdown y dentro anidaremos un elemento ul con la clase dropdown-menú y dentro sus respectivos *\<li>* con sus respectivos enlaces *\<a>*.
 
 ```html
-<nav class="navbar navbar-expand-sm bg-dark navbar-dark"> 
-<div class="container-fluid"> 
-    <div class="collapse navbar-collapse" id="collapsibleNavbar"> 
-    <ul class="navbar-nav"> 
-    <li class="nav-item"> <a class="nav-link" href="#">Enlace</a> </li> 
-    <li class="nav-item dropdown"> <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Desplegable</a> 
-    <ul class="dropdown-menu"> 
-        <li><a class="dropdown-item" href="#">Subenlace1</a></li> 
-        <li><a class="dropdown-item" href="#">Subenlace2</a></li> 
-    </ul> 
-    </li> 
-</ul> 
-</div> 
-</div> 
-<nav>
+<nav class="navbar navbar-expand-sm bg-dark" data-bs-theme="dark">
+    <div class="container-fluid">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" href="#">Enlace</a>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#"
+                   role="button" data-bs-toggle="dropdown"
+                   aria-expanded="false">Desplegable</a>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Subenlace1</a></li>
+                    <li><a class="dropdown-item" href="#">Subenlace2</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</nav>
 ```
 
 ![](media/navbar_bootstrap3.png)
@@ -605,7 +608,7 @@ La clase *carousel* en Bootstrap se utiliza para implementar un carrusel o slide
 </div>
 ```
 
-### Ventanas (Toast)
+### Notificaciones Toast
 
 Los *toast* de Bootstrap son **ventanas emergentes no intrusivas** que se utilizan para mostrar mensajes breves al usuario, como confirmaciones, avisos de éxito o errores,
 sin interrumpir el flujo de la aplicación.
@@ -638,7 +641,7 @@ Ejemplo básico:
 </div>
 ```
 
-> Bootstrap **no muestra el toast automáticamente**, es necesario inicializarlo mediante JavaScript (lo veremos posteriormente)
+> ⚠️ Bootstrap **no muestra el toast automáticamente**, es necesario inicializarlo mediante JavaScript (lo veremos posteriormente)
 
 
 ## Formularios
@@ -654,7 +657,7 @@ Bootstrap aplica estilos a los elementos de tipo formulario para convertirlos en
 
 Bootstrap aplica estilos a los elementos de tipo formulario para convertirlos en elementos responsive, mejorando su apariencia y permitiendo crear diferentes alineaciones como en el resto de elementos de Bootstrap ya vistos. 
 
-Básicamente, la estructura general de un formulario sería como la siguiente:
+La **estructura general** de un formulario sería como la siguiente:
 - No olvidar utilizar el atributo *type* para cada uno de los elementos input del formulario (por ejemplo, email para las direcciones de correo electrónico o number para información numérica)
 - Conviene utilizar *label* for para describir cada control de formulario (para la accesibilidad)
 
