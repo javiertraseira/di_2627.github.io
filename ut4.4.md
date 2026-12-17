@@ -748,9 +748,11 @@ Bootstrap permite mostrar formularios y otros contenidos dentro de ventanas moda
 </div>
 ```
 
-### Validaciones
+### Validaciones HTML
 
-La validación de formularios puede hacerse de forma estándar mediante el propio **HTML5**. Esto se realiza mediante el uso de atributos de validación en los elementos del formulario. Para ello podremos utilizar en los campos las siguientes propiedades:
+HTML5 permite establecer restricciones sobre los datos introducidos en los formularios mediante atributos de validación.
+
+Cuando el usuario intenta enviar el formulario, el navegador comprueba automáticamente si se cumplen estas restricciones. En caso contrario, impide su envío y muestra un mensaje de error.
 
 | Atributo | Función |
 |----------|---------|
@@ -761,27 +763,41 @@ La validación de formularios puede hacerse de forma estándar mediante el propi
 | `type` | Tipo de dato esperado. |
 | `pattern` | Patrón definido mediante una expresión regular. |
 
-### invalid-feedback
+### Mensajes de validación
+
+Bootstrap proporciona **clases** CSS para personalizar la apariencia de los controles y mostrar **mensajes de validación**:
+
+| Clase | Función |
+|-------|---------|
+| `valid-feedback` | Mensaje de validación correcta. |
+| `invalid-feedback` | Mensaje de error. |
+| `is-valid` | Marca manualmente un campo como válido. |
+| `is-invalid` | Marca manualmente un campo como incorrecto. |
+| `was-validated` | Activa los estilos de validación HTML en el formulario. |
 
 La clase `invalid-feedback` se utiliza para **mostrar mensajes de error** asociados a un campo de formulario cuando dicho campo **no cumple las reglas de validación**.
 
 Siempre debe colocarse inmediatamente después del control de formulario (input, select o textarea) al que hace referencia, dentro del mismo contenedor.
 
-```javascript
+```html
 <div class="mb-3">
-     <label for="email" class="form-label">Correo electrónico</label> 
-    <input type="email" class="form-control" id="email" required> 
-<div class="invalid-feedback"> Introduce un correo electrónico válido. </div> 
-</div> 
+    <label for="email" class="form-label">Correo electrónico</label>
+
+    <input type="email" class="form-control is-invalid"
+           id="email" value="usuario@"
+           aria-invalid="true" aria-describedby="errorEmail">
+
+    <div id="errorEmail" class="invalid-feedback">
+        Introduce un correo electrónico válido.
+    </div>
+</div>
 ```
 > El mensaje *invalid-feedback* debe ir justo debajo del campo que valida.
 
-Bootstrap **no muestra automáticamente** el mensaje solo por usar la clase, tiene que cumplirse alguna de estas condiciones:
-- *required* sin rellenar
-- *type="email"* con formato incorrecto
-- *minlength*, *pattern*, etc.
+Bootstrap **no muestra automáticamente** el mensaje solo por usar la clase, tiene que cumplirse alguna de estas condiciones: *required* sin rellenar, *type="email"* con formato incorrecto, *minlength*, *pattern*, etc.
 
-Un ejemplo más completo:
+Para utilizar los mensajes de validación de Bootstrap, se definen las restricciones HTML, se desactiva la validación automática mediante novalidate y se utiliza JavaScript para comprobar los campos y activar los estilos correspondientes.
+
 
 ```html
 <form class="row g-3 needs-validation" novalidate> 
@@ -808,17 +824,33 @@ Un ejemplo más completo:
 
 ![](media/navbar_bootstrap5.png)
 
-Para validaciones por ejemplo de un **campo edad** podríamos usar el siguiente código:
+La clase was-validated, aplicada al formulario, permite mostrar los estilos y mensajes de Bootstrap según el cumplimiento de las restricciones HTML.
 
-```javascript
-<div class="mb-3"> 
-	<label for="age" class="form-label">Edad</label> 
-    <input type="number" class="form-control" id="age" name="age" min="18" max="99" required>
-    <div class="invalid-feedback"> 	Por favor, introduce una edad válida entre 18 y 99 años. 	</div> 
-</div> 
+
+```html
+<form class="was-validated">
+    <div class="mb-3">
+        <label for="edad" class="form-label">Edad</label>
+
+        <input type="number" class="form-control" id="edad"
+               min="18" max="99" required>
+
+        <div class="invalid-feedback">
+            Introduce una edad entre 18 y 99 años.
+        </div>
+
+        <div class="valid-feedback">
+            Edad correcta.
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Enviar</button>
+</form>
 ```
 
-> Para delimitar la longitud de un campo también podríamos utilizar el atributo HTML5 *maxlength* para definir la longitud máxima y *minlength* para definir la longitud mínima de los caracteres permitidos en el campo.
+El inconveniente de este método es que los estilos de validación aparecen desde el momento en que se carga el formulario, incluso antes de introducir datos.
+
+En la siguiente unidad veremos cómo utilizar **JavaScript** para activar estos estilos únicamente cuando el usuario intente enviar el formulario.
 
 
 ### Procesar los datos del formulario
