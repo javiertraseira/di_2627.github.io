@@ -221,7 +221,7 @@ Los siguientes propiedades y métodos son útiles para el manejo y manipulación
 | split(separador)       | Divide la cadena en un array según un separador.           |  "manzana,pera,plátano".split(",") | ["manzana", "pera", "plátano"] |
 | includes(texto)        | Comprueba si contiene un fragmento de texto.               |  "Cuaderno".includes("der")        | true                           |
 
-### Comparación de cadenas
+### Comparación de cadenas (igualdad y conversión)
 
 La **comparación de cadenas** en JavaScript puede ser problemática porque el lenguaje admite diferentes formas de evaluar la igualdad, y los resultados pueden variar según los **operadores** (como == igualdad flexible o === igualdad estricta) que se utilicen:
 
@@ -231,6 +231,7 @@ let numero = 123;
 
 console.log(cadena === numero); // false (diferentes tipos) 
 console.log(cadena == numero); // true (convierte "123" en número antes de comparar)
+console.log(cadena === "123"); // true
 ```
 
 La comparación == **convierte los tipos automáticamente** si son distintos, mientras que === no hace conversiones automáticas (es el que actualmente se recomienda usar).
@@ -255,7 +256,7 @@ null == undefined // true ⚠️
 null === undefined // false
 ```
 
-> Por lo tanto, utilizar siempre === en lugar de == para evitar errores lógicos.
+> ⚠️ Por lo tanto, usar la igualdad estricta === en lugar de == para evitar errores lógicos. Cuando necesites convertir un valor haz la conversión explícita.
 
 
 ## Condicionales y bucles
