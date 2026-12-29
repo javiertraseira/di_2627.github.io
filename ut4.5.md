@@ -93,7 +93,6 @@ En JavaScript casi todo se trata como **objetos** y puede ser almacenado en una 
 
 En JavaScript, los tipos de datos se dividen en **primitivos** y **objetos**. Existen por tanto tipos primitivos que no son objetos, aunque JavaScript los envuelve temporalmente cuando se usan métodos.
 
-
 Los **tipos de datos primitivos** son los principales:
 
 | **Tipo primitivo** | **Descripción** | **Ejemplo básico** |
@@ -108,25 +107,28 @@ Los **tipos de datos primitivos** son los principales:
 
 ### Declaraciones de variables
 
--  Las variables pueden definirse mediante las palabras clave *var* o *let*:
+Las variables pueden definirse mediante las palabras clave `var` o `let`:
 
-    Las declaraciones var tienen un **ámbito global** o un ámbito función/local y pueden ser modificadas y redeclaradas, mientras que let tiene un **ámbito de bloque** y no pueden ser redeclaradas.
+Las declaraciones var tienen un **ámbito global** o un ámbito función/local y pueden ser modificadas y redeclaradas, mientras que let tiene un **ámbito de bloque** y no pueden ser redeclaradas.
 
-    ```javascript
-    var text = "Hola, me llamo Javier";
-    ``` 
+```javascript
+var text = "Hola, me llamo Javier";
+``` 
 
--  Las constantes se definen mediante *const*:
-    ```javascript
-    const constate = 42;
-    ``` 
-    >Las constantes no pueden ser redeclaradas una vez asignadas.
+Las constantes se definen mediante `const`:
 
--  Se pueden declarar varias variables a la vez:
-    ```javascript
-    let person = "Jose", carName = "Volvo", precio = 100;
-    ``` 
--  Los **comentarios** en javascript se indican usando // y para multilíneas usando */\* y \*/*
+```javascript
+const constate = 42;
+``` 
+> 👉 Las constantes no pueden ser redeclaradas una vez asignadas.
+
+Se pueden declarar varias variables a la vez:
+
+```javascript
+let person = "Jose", carName = "Volvo", precio = 100;
+``` 
+
+Los **comentarios** en javascript se indican usando // y para multilíneas usando */\* y \*/*
 
 > ⚠️ Actualmente se recomienda usar *let* en vez de *var* para definir variables.
 
@@ -218,7 +220,7 @@ Los siguientes propiedades y métodos son útiles para el manejo y manipulación
 | trim()                 | Elimina espacios al inicio y al final.                     |  " Hola ".trim()                   | "Hola"                         |
 | substring(inicio, fin) | Extrae una parte de la cadena (sin incluir fin).           |  "JavaScript".substring(0, 4)      | "Java"                         |
 | slice(inicio, fin)     | Extrae una parte de la cadena (permite índices negativos). |  "JavaScript".slice(-6)            |  "Script"                      |
-| split(separador)       | Divide la cadena en un array según un separador.           |  "manzana,pera,plátano".split(",") | ["manzana", "pera", "plátano"] |
+| split(separador)       | Divide la cadena en un array según un separador.           |  "manzana,pera".split(",")         | ["manzana", "pera"]            |
 | includes(texto)        | Comprueba si contiene un fragmento de texto.               |  "Cuaderno".includes("der")        | true                           |
 
 ### Comparación de cadenas (igualdad y conversión)
@@ -263,7 +265,7 @@ null === undefined // false
 
 ### Condicionales
 
-La forma de condicional más común en Javascript, como en la mayoría de lenguajes, es el **if... else.**
+La forma de condicional más común en Javascript, como en la mayoría de lenguajes, es el `if... else`
 
 Así, por ejemplo:
 
@@ -273,23 +275,27 @@ if (helado === "chocolate") {
     alert("Me gusta el helado de chocolate"); 
 } 
 else { 
-alert("No es helado de chocolate, pero esta bien");
+alert("No es helado de chocolate, pero está bien");
 } 
 ```
 
-También podemos utilizar el **switch**:
+También podemos utilizar el `switch`:
 
 ```javascript
-switch (expresion) {
-  case label1:
-    (..sentencias..);
-    break;
- case label2:
-    (..sentencias..);
-    break;
- default:
-    (..sentencias..);
-..  }
+const vista = "tabla"; 
+
+switch (vista) {
+ case "tabla": 
+ console.log("Mostrar los datos en una tabla.");
+ break; 
+
+ case "tarjetas": 
+ console.log("Mostrar los datos en tarjetas."); 
+ break; 
+
+ default: 
+ console.log("Vista desconocida."); 
+}
 ```
 
 ### Bucles
@@ -304,6 +310,8 @@ for (let i = 0; i < 5; i++) {
 
 **Bucle for in**
 
+Se utiliza para **recorrer** los nombres de las propiedades enumerables de un **objeto**.
+
 ```javascript
 const obj = { a: 1, b: 2, c: 3 }; // initiating a a const object 
 
@@ -313,6 +321,8 @@ console.log(`${key}: ${obj[key]}`);
 ```
 
 **Bucle for each**
+
+Se utiliza para ejecutar una **función** para cada elemento de un **array**.
 
 ```javascript
 miArray.forEach(function (value) { 
@@ -325,6 +335,8 @@ console.log(value);
 **Bucle while**
 
 ```javascript
+let i = 0;
+
 while (i < 5) { 
 console.log(i); 
 i++; 
@@ -334,7 +346,8 @@ i++;
 **Do while**
 
 ```javascript
-var i = 0; 
+let i = 0;
+
 do { 
 i = i + 1; 
 console.log(i); 
@@ -344,18 +357,24 @@ while (i < 5);
 
 ## Funciones
 
-En Javascript, las **funciones** son uno de los tipos de datos más importantes, ya que se utilizan continuamente. Además, se pueden considerar también como un tipo de datos.
+Una **función** agrupa instrucciones para realizar una tarea y permite reutilizar ese comportamiento. Puede recibir datos mediante parámetros y devolver un resultado mediante **return**.
 
-Existen los siguientes tipos de funciones, según las definamos:
+En JavaScript, las funciones también pueden:
+- Guardarse en variables.
+- Pasarse como argumentos a otras funciones.
+- Devolverse como resultado de otra función.
 
-| **Constructor**                      | **Descripción**                            |
-|--------------------------------------|--------------------------------------------|
-| function nombre(p1, p2...) { }       | Crea una función mediante **declaración**. |
-| var nombre = function(p1, p2...) { } | Crea una función mediante **expresión**.   |
+Existen los siguientes **tipos de funciones**, según las definamos y que veremos a continuación:
+
+| **Forma de definición** | **Sintaxis** |
+|---|---|
+| Declaración de función | `function nombre(parametros) { ... }` |
+| Expresión de función | `const nombre = function(parametros) { ... };` |
+| Función flecha | `const nombre = (parametros) => { ... };` |
 
 ### Funciones declaradas
 
-Tiene un nombre y puede usarse antes de declararla.
+Una función declarada se define mediante la palabra clave `function`, seguida de su nombre, sus parámetros y las instrucciones que ejecuta.
 
 Definición de una **función** normal mediante **declaración**:
 
@@ -367,13 +386,15 @@ function suma(a, b) {
 // Llamada a la función
 console.log(suma(5, 3)); // 8
 ```
-> Las funciones podrán ser llamadas antes de su declaración debido al **hoisting**.
+> 👉 Las funciones podrán ser llamadas antes de su declaración debido al **hoisting**.
 
 ### Funciones expresadas
 
-Las funciones expresadas son funciones asignadas a una variable. No están sujetas al **hoisting**, por lo que deben ser declaradas antes de usarse.
+Las funciones expresadas son funciones asignadas a una **variable**. Después podemos ejecutarlas utilizando el nombre de esa variable.
 
-En estas funciones los programadores *guardan funciones* dentro de variables, para posteriormente *ejecutar dichas variables.* Por ejemplo:
+No están sujetas al **hoisting**, por lo que deben ser declaradas antes de usarse.
+
+Por ejemplo:
 
 ```javascript
 const saludo = function saludar() {
@@ -385,7 +406,7 @@ saludo(); // 'Hola'
 
 ### Funciones flecha (arrow function)
 
-En las versiones más recientes de JavaScript podemos utilizar el **arrow function** que es una forma más concisa y corta de escribir funciones.
+En JavaScript podemos utilizar las **arrow function** que es una forma de sintaxis más concisa y corta de escribir funciones.
 
 Así, por ejemplo:
 
@@ -395,11 +416,11 @@ const multiplicar = (a, b) => a * b;
 // Llamada a la función
 console.log(multiplicar(4, 5)); // 20
 ```
-> Si hubiera un solo parámetro, los paréntesis serían opcionales.
+Si utilizásemos un bloque con llaves y queremos devolver un valor, debemos escribir return.
 
 ### Funciones anónimas
 
-En JavaScript se pueden declarar **funciones anónimas**. Son todas aquellas que no han sido declaradas con un nombre, lo que significa que no se pueden referenciar directamente fuera del contexto donde están definidas. Son útiles si no van a reutilizarse, como en el caso de los *eventos*.
+En JavaScript se pueden declarar **funciones anónimas**. Son todas aquellas que no han sido declaradas con un nombre, lo que significa que no se pueden referenciar directamente fuera del contexto donde están definidas. Son útiles si no van a reutilizarse, como en el caso de *eventos*, que veremos posteriormente:
 
 ```javascript
 const saludar = function () { 
@@ -414,7 +435,22 @@ También podemos usar el **arrow function**, para tener una sintaxis más compac
 
 ```javascript
 const saludar = (nombre) => `Hola, ${nombre}`;
-console.log(saludar("Ana")); // "Hola, Javi"
+console.log(saludar("Javier")); // "Hola, Javier"
+```
+
+### Funciones como argumentos (callbacks)
+
+Una función puede recibir otra función como argumento. Cuando esa función se proporciona para que otra parte del código la invoque, hablamos de un callback.
+
+```javascript
+function mostrarSaludo() {
+ console.log("Hola"); 
+} 
+
+function ejecutarAccion(accion) {
+ accion(); } 
+
+ejecutarAccion(mostrarSaludo);
 ```
 
 ## Objetos
