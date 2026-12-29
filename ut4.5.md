@@ -401,7 +401,8 @@ const saludo = function saludar() {
  return "Hola"; 
 }; 
 …
-saludo(); // 'Hola'
+
+console.log(saludo()); // 'Hola'
 ```
 
 ### Funciones flecha (arrow function)
@@ -440,7 +441,7 @@ console.log(saludar("Javier")); // "Hola, Javier"
 
 ### Funciones como argumentos (callbacks)
 
-Una función puede recibir otra función como argumento. Cuando esa función se proporciona para que otra parte del código la invoque, hablamos de un callback.
+Una función puede recibir otra función como **argumento**. Cuando esa función se proporciona para que otra parte del código la invoque, hablamos de un **callback**.
 
 ```javascript
 function mostrarSaludo() {
@@ -453,9 +454,21 @@ function ejecutarAccion(accion) {
 ejecutarAccion(mostrarSaludo);
 ```
 
+### Resumen de funciones
+
+| **Tipo de función** | **Sintaxis básica** | **Nombre propio** | **Hoisting** | **Uso recomendado** |
+|---|---|---|---|---|
+| Función declarada | `function nombre() {}` | ✅ Sí | ✅ Sí | Funciones principales del programa |
+| Función expresada | `const f = function() {}` | ❌ No | ❌ No | Guardar funciones en variables |
+| Función anónima | `function() {}` | ❌ No | ❌ No | Callbacks, eventos, funciones de un solo uso |
+| Función flecha (arrow) | `const f = () => {}` | ❌ No | ❌ No | Callbacks cortos, código conciso |
+
+
 ## Objetos
 
-Un **objeto** es una colección de pares *clave-valor* que representan una entidad del mundo real con sus propiedades y comportamientos. En JavaScript, tal y como ya hemos comentado, los objetos son muy flexibles y se pueden crear de varias maneras:
+Un **objeto** es una colección de pares *clave-valor* que representan una entidad del mundo real con sus propiedades y comportamientos. 
+
+En JavaScript los objetos son muy flexibles y se pueden crear de varias maneras:
 
 ```javascript
 const persona = { 
@@ -471,6 +484,9 @@ console.log(persona['edad']); // 30
 persona.saludar(); // "Hola, me llamo Juan y tengo 30 años."
 ```
 
+### Recorrer y consultar propiedades
+
+
 Para **iterar** propiedades de un objeto:
 
 ```javascript
@@ -482,19 +498,69 @@ console.log(`${clave}: ${persona[clave]}`);
 Para obtener claves, valores o entradas:
 
 ```javascript
-console.log(Object.keys(persona)); // ["nombre", "apellido", "saludar“..] 
-console.log(Object.values(persona)); // ["Juan", "Pérez", ƒ, ƒ] 
-console.log(Object.entries(persona)); // [["nombre", "Juan"], ["apellido", "Ruiz"], ...]
+console.log(Object.keys(producto)); // ["id", "nombre", "precio"] 
+console.log(Object.values(producto)); //  [1, "Cuaderno", 4.5]
+console.log(Object.entries(producto)); // [["id", 1], ["nombre", "Cuaderno"], ["precio", 4.5]], ...]
 ```
 
-## JavaScript asíncrono
+### Arrays
 
-JavaScript es un lenguaje que por defecto utiliza un **único hilo de ejecución** para procesar las tareas. Este diseño puede generar problemas cuando se ejecutan tareas que requieren mucho tiempo, como operaciones de red, acceso a bases de datos o cálculos intensivos. Si estas tareas se ejecutaran de manera síncrona (es decir, una después de la otra), el programa se bloquearía hasta que cada tarea termine, causando una mala experiencia para el usuario.
+Un **array** almacena una colección ordenada de valores.
+Sus elementos se escriben entre corchetes, separados por comas. Las posiciones comienzan en 0.
 
-Por este motivo, JavaScript utiliza un **modelo de programación asíncrona**, que permite ejecutar tareas lentas (como llamadas a APIs, temporizadores o operaciones de lectura/escritura en archivos) sin detener el flujo principal del programa.
+```javascript
+const nombres = ["Cuaderno", "Mochila", "Bolígrafo"];
+
+console.log(nombres[0]); // "Cuaderno" 
+console.log(nombres[2]); // "Bolígrafo" 
+console.log(nombres.length); // 3
+```
+
+Un array puede contener **objetos**. Así podemos representar una colección de elementos que comparten una estructura:
+
+```javascript
+const productos = [ 
+{ id: 1, nombre: "Cuaderno", precio: 4.5 }, 
+{ id: 2, nombre: "Mochila", precio: 29 }, 
+{ id: 3, nombre: "Bolígrafo", precio: 1.8 } 
+]; 
+
+//recorrer la colección anterior 
+for (const producto of productos) {
+ console.log(`${producto.nombre}: ${producto.precio} €`); 
+}
+```
+
+### Transformar datos con map
+
+**map() **crea un nuevo array con el resultado de aplicar una función a cada elemento.
+
+```javascript
+const nombresProductos = productos.map(producto => { 
+ return producto.nombre; 
+}); 
+
+console.log(nombresProductos); // ["Cuaderno", "Mochila", "Bolígrafo"]
+```
+La cual podríamos escribir de forma abreviada:
+
+```javascript
+const precios = productos.map(producto => producto.precio);
+```
+
+También podemos utilizar la función `filter` para filtrar los datos de un array que cumpla ciertas condiciones.
+
+
+## Asíncronía en JavaScript
+
+JavaScript es un lenguaje que por defecto utiliza un **único hilo de ejecución** para procesar las tareas. Este diseño puede generar problemas cuando se ejecutan tareas que requieren mucho tiempo, como operaciones de red, acceso a bases de datos o cálculos intensivos. Si estas tareas se ejecutaran de manera síncrona (es decir, una después de la otra), el programa se **bloquearía** hasta que cada tarea termine, causando una mala experiencia para el usuario.
+
+Por este motivo, JavaScript utiliza un **modelo de programación asíncrona**, que permite ejecutar tareas lentas (como llamadas a APIs, temporizadores o operaciones de lectura/escritura en archivos) sin detener el **flujo principal** del programa.
 
 
 ![](media/15efac791a6fab8c72fe2f23b7dec8b9.png)
+
+### Orden de ejecución
 
 Para resolver este problema, JavaScript utiliza un **modelo asincrónico**, apoyado por:
 
@@ -511,7 +577,8 @@ En el modelo asincrónico:
 
 ### Callback
 
-Un **callback** es una función que se pasa como argumento y se ejecuta después de que una operación **asincrónica** se complete.
+Un **callback** es una función que se pasa como argumento y se ejecuta después de que una operación **asincrónica** se complete. Es la forma más básica (y antigua) de trabajar con asincronía en JavaScript.
+
 
 ```javascript
 function procesarDatoAsincrono(dato, callback) { 
@@ -524,6 +591,7 @@ procesarDatoAsincrono("Ejemplo", (resultado) => {
     console.log(resultado); 
 });
 ```
+
 1. Se llama a *procesarDatoAsincrono*
 2. Se inicia setTimeout.
 3. El programa no espera.
@@ -543,14 +611,14 @@ tarea1(function() {
 });
 ```
 
-Este problema se conoce como **callback hell** o pirámide de la muerte.
+ℹ️ Este problema se conoce como **callback hell** o pirámide de la muerte.
 
 
 ### Promesas  
 
-Las promesas se introdujeron para resolver los problemas de legibilidad y mantenimiento de los callbacks. Una **Promise** es un objeto que representa un valor que estará disponible ahora, en el futuro o nunca.
+Las promesas se introdujeron para resolver los problemas de legibilidad y mantenimiento de los callbacks. Una **promise** es un objeto que representa un valor que estará disponible ahora, en el futuro o nunca.
 
-**Estados de una promesa**
+Puede encontrarse en 3 estados:
 - Pending: pendiente
 - fulfilled : resuelta correctamente
 - rejected : rechazada por error
@@ -564,19 +632,9 @@ const tareaAsincrona = new Promise((resolve, reject) => {
 tareaAsincrona .then(resultado => { console.log(resultado); })
 ```
 
-Promesas encadenadas:
-
-```javascript
-tarea1() 
-    .then(() => tarea2()) 
-    .then(() => tarea3()) 
-    .then(() => console.log("Todas las tareas completadas")) 
-    .catch(error => console.error(error));
-```
-
 ### Async/await
 
-Las palabras clave *async* y *await* son una forma moderna y más clara de trabajar con promesas. `async/await` no sustituye a las promesas, sino que es una forma más cómoda de usarlas.
+Las palabras clave *async* y *await* son una forma moderna y más clara de trabajar con promesas y con la que trabajaremos en la siguiente unidad:
 
 
 ```javascript
@@ -601,9 +659,9 @@ tareaConAwait();
 
 ## El árbol DOM
 
-Una página web no es solo texto HTML estático. Cuando elnavegador carga una página, transforma el código HTML en una estructura interna en forma de árbol, conocida como **DOM** (*Document of Object Model*).
+Una página web no es solo texto HTML estático. Cuando el navegador carga una página, transforma el código HTML en una estructura interna en forma de árbol, conocida como **DOM** (*Document of Object Model*).
 
-El DOM representa cada elemento de la página (etiquetas, textos, imágenes, formularios…) como objetos organizadosjerárquicamente, permitiendo que lenguajes de programación accedan, modifiquen y reaccionen a los elementos de la web.
+El DOM representa cada elemento de la página (etiquetas, textos, imágenes, formularios…) como objetos organizados jerárquicamente, permitiendo que lenguajes de programación accedan, modifiquen y reaccionen a los elementos de la web.
 
 En el desarrollo web, JavaScript utiliza el DOM para crear **webs dinámicas**, ya que permite:
 - Cambiar contenido y estilos en tiempo real.
@@ -612,11 +670,11 @@ En el desarrollo web, JavaScript utiliza el DOM para crear **webs dinámicas**, 
 
 ![](media/1b438b9139c4d8684bcc5debfb44a482.jpeg)
 
-En Javascript, la forma de acceder al DOM es a través de un objeto llamado *document*, que representa el árbol DOM de la página.
+En Javascript, la forma de acceder al DOM es a través de un objeto llamado `document`, que representa el árbol DOM de la página.
 En su interior pueden existir varios tipos de elementos, pero principalmente serán:
 
--   **document:** el documento HTML cargado que ya comentamos.
--   Cada etiqueta *HTML* es un **nodo**.
+-  **document:** el documento HTML cargado que ya comentamos.
+-  Cada etiqueta *HTML* es un **nodo**.
     -   Los textos dentro de las etiquetas son **nodos de texto.**
     -   Los atributos son **nodos de atributo.**
 
@@ -628,7 +686,7 @@ JavaScript permite acceder a los elementos del DOM para recuperar su informació
 
 Veremos para ellos los métodos más usados según su uso:
 
-#### Seleccionar elementos HTML del document
+#### Seleccionar elementos
 
 | **Método**                            | **Descripción**                                        |
 |---------------------------------------|--------------------------------------------------------|
@@ -637,7 +695,15 @@ Veremos para ellos los métodos más usados según su uso:
 | document.querySelector(name)          | Buscar a un elemento HTML por su *selector CSS*        |
 | document.getElementsByTagName()       | Selecciona todos los elementos de un tipo de etiqueta. |
 
-#### Modificar elementos HTML (nodos)
+```javascript
+const titulo = document.getElementById("titulo");
+console.log(titulo.textContent);  
+
+const titulo = document.getElementByClassName("parrafo");
+console.log(parrafos[0].textContent);  
+```
+
+#### Modificar contenido, clases y propiedades (nodos)
 
 | **Método**                                   | **Descripción**                                  |
 |----------------------------------------------|--------------------------------------------------|
@@ -647,13 +713,32 @@ Veremos para ellos los métodos más usados según su uso:
 | element.style.property = new style           | Modifica el valor del estilo del elemento HTML   |
 | element.setAttribute()                       | Modificar atributos                              |
 
-#### Agregar o eliminar nodos del document
+```javascript
+function cambiarLista() {
+document.getElementById("listaTest").innerHTML = "<li>Item1 después del clic</li><li>Item2 después del clic</li>";
+}
+```
+
+#### Crear, añadir y eliminar elementos
+
 
 | **Método**                      | **Descripción**           |
 |---------------------------------|---------------------------|
 | document.createElement(element) | Crear un elemento HTML    |
 | document.removeChild(element)   | Eliminar un elemento HTML |
 | document.appendChild(element)   | Agregar un elemento HTML  |
+
+```javascript
+// Crear un nuevo elemento
+const nuevoParrafo = document.createElement("p");
+nuevoParrafo.textContent = "Este es un párrafo nuevo.";
+
+// Añadirlo al body
+document.body.appendChild(nuevoParrafo);
+
+// Eliminar un nodo
+document.body.removeChild(nuevoParrafo);
+```
 
 #### Navegar por el DOM
 
@@ -662,6 +747,16 @@ Veremos para ellos los métodos más usados según su uso:
 | parentNode            | Obtiene el nodo padre.                      |
 | childNodes            | Obtiene una lista de todos los nodos hijos. |
 | firstChild, lastChild | Obtiene el primer/último hijo.              |
+
+```javascript
+// Acceder a los hijos
+const body = document.body;
+console.log(body.children); //Colección de elementos directos dentro de <body>
+
+// Primer y último hijo
+console.log(body.firstChild); // Primer nodo (puede ser texto o elemento)
+console.log(body.firstElementChild); // Primer elemento <h1>
+```
 
 Así por ejemplo para recuperar en una variable la información del elemento que tiene por id *demo*:
 
@@ -678,6 +773,7 @@ O para buscarlo por la clase principal:
 ```javascript
 let elemento = document.getElementsByClassName("principal"); 
 ```
+
 Si luego queremos modificar su valor usaremos *innerHTML*:
 
 ```javascript
@@ -688,17 +784,17 @@ elemento.innerHTML = "<p>Nuevo párrafo</p>";
 
 ## Eventos
 
-A la hora de navegar por una página, el usuario genera **eventos** que son capturados por JavaScript. Algunos de dichos eventos pueden ser los siguientes:
-
--   Click de ratón sobre un elemento de la página.
--   Pulsación de una tecla específica del teclado.
--   Reproducción de un archivo de audio/video.
--   Scroll de ratón sobre un elemento de la página.
--   Se envía un formulario.
+Un **evento** comunica que ha ocurrido algo en la página, por ejemplo:
+- El usuario activa un botón.
+- Cambia el contenido de un campo.
+- Se envía un formulario.
+- Termina de cargar un recurso.
 
  ![](media/5d3a5cb88a83a2e3f867afe13f4e2e4b.jpeg)
 
-Un evento de JavaScript por sí mismo carece de utilidad. Para que los eventos resulten útiles, se deben asociar funciones o código JavaScript a cada evento. El ejemplo más obvio es un clic (*onclick*), que se activa al hacer clic sobre algo.
+ Podemos asociar una función a un evento para responder cuando se produzca. Esa función se denomina **manejador de eventos**.
+ 
+Para que los eventos resulten útiles, se deben asociar funciones o código JavaScript. El ejemplo más obvio es un clic (`onclick`), que se activa al hacer clic sobre algo:
 
 ```javascript
 document.querySelector("html").onclick = function () { 
@@ -706,27 +802,25 @@ document.querySelector("html").onclick = function () {
 };
 ```
 
-Listado de **eventos** importantes:
+### Listado de eventos importantes:
 
-| **Evento** | **Tipo**   | **Descripción**                                     |
-|------------|------------|-----------------------------------------------------|
-| click      | Ratón      | Ocurre cuando se hace clic en un elemento           |
-| dblclick   | Ratón      | Ocurre cuando se hace doble clic en un elemento.    |
-| mousedown  | Ratón      | Ocurre cuando se presiona un botón del ratón.       |
-| mouseenter | Ratón      | Ocurre cuando el puntero entra en un elemento.      |
-| keydown    | Teclado    | Ocurre cuando se presiona una tecla.                |
-| keyup      | Teclado    | Ocurre cuando se suelta una tecla.                  |
-| submit     | Formulario | Ocurre cuando se envía un formulario.               |
-| change     | Formulario | Ocurre cuando el valor de un campo cambia.          |
-| focus      | Formulario | Ocurre cuando un campo obtiene el foco.             |
-| load       | Ventana    | Ocurre cuando la página y sus recursos han cargado. |
-| resize     | Ventana    | Ocurre cuando se cambia el tamaño de la ventana.    |
+| **Evento** | **Tipo** | **Descripción** |
+|---|---|---|
+| **click** | Interacción | Ocurre al activar un elemento, como un botón mediante ratón o teclado. |
+| **input** | Formulario | Ocurre mientras el usuario modifica el valor de un campo. |
+| **change** | Formulario | Ocurre al confirmar un cambio: por ejemplo, al seleccionar una opción o salir de un campo de texto modificado. |
+| **submit** | Formulario | Ocurre cuando se envía un formulario. |
+| **keydown** | Teclado | Ocurre cuando se presiona una tecla. |
+| **keyup** | Teclado | Ocurre cuando se suelta una tecla. |
+| **focus** | Foco | Ocurre cuando un elemento recibe el foco. |
+| **load** | Carga | Ocurre cuando termina de cargar la página, según dónde se escuche. |
+| **resize** | Ventana | Ocurre cuando cambia el tamaño de la ventana del navegador. |
 
-### addEventListener
+### Asociar una función con addEventListener
 
-La forma más moderna y flexible de agregar eventos es usando el *addEventListener* ya que permite añadir varios manejadores al mismo evento.
+`addEventListener` permite registrar una función que se ejecutará cuando un elemento reciba un determinado **evento**.
 
-A continuación, un ejemplo en el que se utiliza *addEventListener* para hacer que al hacer clic sobre un botón se imprima un mensaje por la consola de JavaScript:
+A continuación, un ejemplo en el que se utiliza `addEventListener` para hacer que al hacer clic sobre un botón se imprima un mensaje por la consola de JavaScript:
 
 ```javascript
 <input id="boton" type="button" value="Aprétame"> 
@@ -737,10 +831,15 @@ const boton = document.querySelector('#boton');
 
 // Escuchamos del boton, el evento 'click’ y ejecutaremos la función 
 boton.addEventListener('click', function(evento) { 
-   console.log('funcionó'); }, false);</script>
+   console.log('funcionó'); }, false);
+</script>
 ```
 
-En este otro ejemplo el evento se dispara cuando el usuario cambia el valor de un campo y sale de él:
+En un campo de texto:
+- `input` se produce mientras el usuario modifica su contenido.
+- `change` se produce cuando el valor ha cambiado y el campo pierde el foco.
+
+En otros controles, como un *select*, *change* se produce al confirmar una selección
 
 ```javascript
 <input id="nombre" type="text" placeholder="Escribe tu nombre">
@@ -760,16 +859,18 @@ En este otro ejemplo el evento se dispara cuando el usuario cambia el valor de u
 
 Los **formularios HTML** son uno de los elementos más habituales en las aplicaciones web, ya que permiten al usuario **introducir y enviar datos** (registro, inicio de sesión, contacto, búsquedas, etc.).
 
+HTML proporciona controles y validaciones básicas, como *required* o *type="email"*.
+
 JavaScript se utiliza para:
 
-- Validar los datos introducidos antes de enviarlos.
-- Mostrar **mensajes de error o confirmación personalizados**.
-- Evitar envíos incorrectos o incompletos.
-- Mejorar la experiencia de usuario sin recargar la página.
+- Leer y **procesar** los valores introducidos.
+- Añadir **comprobaciones** específicas.
+- Mostrar **mensajes** de error o confirmación.
+- Actualizar la interfaz sin recargar la página.
 
-### Eventos submit
+### Evento submit
 
-El evento más importante en un formulario es **submit**, que se dispara cuando:
+El evento más importante en un formulario es `submit`, que se dispara cuando:
 - El usuario pulsa un botón de tipo **submit**
 - O presiona la tecla Enter dentro de un campo del formulario.
 
@@ -777,7 +878,7 @@ Ejemplo de captura del evento:
 
 ```javascript
 const formulario = document.querySelector("#formulario");
-formulario.addEventListener("submit", function (e) { 
+formulario.addEventListener("submit", function (evento) { 
   console.log("Formulario enviado");
   // códigos de validación 
 });
@@ -787,26 +888,28 @@ formulario.addEventListener("submit", function (e) {
 
 Por defecto, cuando un formulario se envía:
 - El navegador recarga la página.
-- O intenta enviar los datos al servidor.
+- Se intentan enviar los datos al servidor
 
-⚠ Esto provoca que:
-- Se **pierdan los mensajes de error**.
-- No se puedan mostrar validaciones correctamente.
-- Se interrumpa la interacción del usuario.
+Esto puede provocar una **recarga** de la página, con la consiguiente pérdida de información que contenía el formulario.
 
-Por tanto, **para evitar este comportamiento**, hemos de poner al comienzo del script la siguiente línea:
+Cuando queremos procesar los datos con JavaScript dentro de la propia página, utilizamos `preventDefault()` para cancelar ese comportamiento.
+
+La llamada debe situarse dentro del manejador del evento submit:
 
 ```javascript
-e.preventDefault();
+formulario.addEventListener("submit", function (evento) { 
+    evento.preventDefault();
 ```
 
-> Si un formulario se controla con JavaScript → preventDefault() siempre.
+> ℹ️ Utilizaremos siempre preventDefault() cuando nuestro código sustituya al envío habitual del formulario.
+
+### Lectura de campos
 
 Una vez capturado el evento, podemos acceder a los **valores de los campos**:
 
 ```javascript
-formulario.addEventListener("submit", function (e) {
-     e.preventDefault(); 
+formulario.addEventListener("submit", function (evento) {
+     evento.preventDefault(); 
      const email = document.querySelector("#email").value;
      console.log("Correo introducido:", email); 
 });
@@ -814,20 +917,19 @@ formulario.addEventListener("submit", function (e) {
 
 ### Feedback al usuario
 
-Hasta ahora se conoce `alert()` para dar feedback al usuario, pero no es una buena práctica en interfaces modernas.
+Hasta ahora hemos visto `alert()` para dar feedback al usuario, pero en interfaces modernas utilizaremos en su lugar:
 
-En su lugar usaremos:
 - Mensajes HTML
-- Clases Bootstrap
-- Ventanas emergentes (toast)
+- Clases **Bootstrap**
+- Ventanas emergentes (**toast**)
 
-En la Unidad anterior ya habíamos visto cómo usar la clase toast en formularios:
+En la Unidad anterior ya habíamos visto cómo usar la clase *toast* en formularios:
 
 Para mostrar el toast en Javascript:
 
 ```javascript
 const botonAbrir = document.querySelector("#abrirToast");
-const toastElemento = document.querySelector("#toastLogin");
+const toastElemento = document.querySelector("#toastForm");
 
 botonAbrir.addEventListener("click", () => {
     const toast = new bootstrap.Toast(toastElemento); 
@@ -837,70 +939,136 @@ botonAbrir.addEventListener("click", () => {
 
 ## JSON
 
-**JSON** (JavaScript Object Notation) es un formato de texto basado en una sintaxis similar a la de los objetos de JavaScript.  
+**JSON** (JavaScript Object Notation) es un formato de texto para representar información basado en una sintaxis similar a la de los objetos de JavaScript.  
 
 En JavaScript, **JSON** se utiliza comúnmente para enviar y recibir datos en aplicaciones web, especialmente cuando se trabaja con **APIs**.
 
-![](media/7a317ccceeb341f07a935816d5cd7518.jpeg)
+![](media/json_info.png)
 
-Algunos **métodos** útiles a la hora de trabajar con *JSON*:
+### Conversión entre JavaScript y JSON
+
 
 | **Método**                      | **Descripción**                                                                                            | **Entrada**                     | **Salida**                    | **Ejemplo**                                                                      |
 |---------------------------------|------------------------------------------------------------------------------------------------------------|---------------------------------|-------------------------------|----------------------------------------------------------------------------------|
-|  **JSON.stringify**             |  Convierte un objeto o valor de JavaScript en una cadena JSON.                                             |  Objeto o valor de JavaScript   |  Cadena JSON                  |  JSON.stringify({ nombre: "Ana" }); // '{"nombre":"Ana"}'                        |
-|  **JSON.parse**                 | Convierte una cadena JSON válida en un objeto o valor de JavaScript.                                       |  Cadena JSON                    |  Objeto o valor de JavaScript |  JSON.parse('{"nombre":"Carlos"}'); // { nombre: "Carlos" }                      |
-|  **JSON.parse()** con funciones | Permite un segundo argumento, una función reviver, para modificar los valores al convertirlos a un objeto. |  Cadena JSON + función opcional |  Objeto o valor transformado  |  JSON.parse('{"edad":30}', (k, v) =\> k === 'edad' ? v + 1 : v); // { edad: 31 } |
+|  **JSON.stringify()**           |  Convierte un valor compatible de JavaScript en texto JSON.                      |  Objeto o valor de JavaScript   |  Cadena JSON                  |  JSON.stringify({ nombre: "Ana" }); // '{"nombre":"Ana"}'                        |
+|  **JSON.parse()**               | Convierte una cadena JSON válida en un objeto o valor de JavaScript.              |  Cadena JSON                    |  Objeto o valor de JavaScript |  JSON.parse('{"nombre":"Carlos"}'); // { nombre: "Carlos" }                      |
 
-## Debugging
-
-La **depuración** del código o *debugging* es uno de los procesos fundamentales que debe llevar a cabo cualquier programador. Todos los navegadores modernos tienen una herramienta de depuración integrada llamada *Developer Tools* o *DevTools*, según el navegador, y que se invoca pulsando la tecla *F12*.
-
-Otra forma más tosca y no recomendable para debugear código es utilizando los métodos console.log() o console.error() para mostrar mensajes en la consola del navegador.
-
-```javascript
-let datos = [{ nombre: "Ana", edad: 25 }, { nombre: "Luis", edad: 30 }]; console.table(datos);
-``` 
+![](media/7a317ccceeb341f07a935816d5cd7518.png)
 
 Convertir un objeto JavaScript a JSON:
 
 ```javascript
-// Objeto JavaScript
-const alumno = {
-    nombre: "Ana",
-    edad: 20,
-    curso: "2º DAW"
-};
+// Objeto JavaScript 
+const alumno = { nombre: "Ana", edad: 20, curso: "2º DAM" }; 
 
-// Convertimos el objeto a una cadena JSON
+// Convertimos el objeto a una cadena JSON 
 const alumnoJSON = JSON.stringify(alumno);
-
-// Mostramos el resultado por consola
+ 
+// Mostramos el resultado por consola 
 console.log(alumnoJSON);
 ```
 
 Convertir un objeto JSON a JavaScript:
 
 ```javascript
-// Cadena JSON
-const textoJSON = '{"nombre":"Luis","edad":22,"curso":"1º DAM"}';
-
-// Convertimos JSON a objeto JavaScript
-const alumnoObjeto = JSON.parse(textoJSON);
-
-// Accedemos a una propiedad
-console.log(alumnoObjeto.nombre); // "Luis"
+// Cadena JSON 
+const textoJSON = '{"nombre":"Luis","edad":22,"curso":"1º DAM"}'; 
+// Convertimos JSON a objeto JavaScript 
+const alumnoObjeto = JSON.parse(textoJSON); 
+// Accedemos a una propiedad 
+console.log(alumnoObjeto.nombre); //  "Luis"
 ```
 
+## Almacenamiento local en el navegador
+
+En las aplicaciones web modernas, a menudo es necesario guardar información en el navegador del usuario para poder reutilizarla más adelante sin necesidad de un servidor o base de datos.
+
+Para este propósito, JavaScript proporciona el **localStorage**, que permite almacenar datos de forma persistente en el navegador.
+
+Los datos almacenados en **localStorage**:
+- Permanecen guardados incluso si se cierra el navegador.
+- Conservan datos entre sesiones sin una fecha de caducidad automática.
+- Son específicos del navegador y del sitio web.
+- Pueden desaparecer si el usuario los borra o por las condiciones de navegación, como el modo privado.
+
+Por este motivo, cuando queremos guardar objetos o arrays, debemos convertirlos previamente a JSON.
+
+### Métodos de almacenamiento
+
+| **Método** | **Descripción** |
+|---|---|
+| `localStorage.setItem(clave, valor)` | Guarda un valor o sustituye el existente para esa clave. |
+| `localStorage.getItem(clave)` | Recupera el valor; devuelve `null` si la clave no existe. |
+| `localStorage.removeItem(clave)` | Elimina la entrada correspondiente a esa clave. |
+| `localStorage.clear()` | Elimina todas las entradas de `localStorage` del origen actual. |
+
+```javascript
+//Guardar datos simples 
+localStorage.setItem("nombre", "Ana"); 
+
+//Recuperar el dato: 
+const nombre = localStorage.getItem("nombre"); 
+console.log(nombre); → "Ana" 
+
+//Eliminarlo: 
+localStorage.removeItem("nombre");
+
+console.log(localStorage.getItem("nombre")); // null 
+```
+
+### Guardar y recuperar objetos
+
+Un ejemplo completo:
+
+```javascript
+const preferencias = { 
+ categoria: "Papelería", 
+ vista: "tarjetas" 
+}; 
+
+// Guardamos el objeto convertido en texto. 
+localStorage.setItem( 
+ "preferencias", 
+ JSON.stringify(preferencias) 
+); 
+
+// Recuperamos el texto. 
+const textoGuardado = localStorage.getItem("preferencias");
+
+if (textoGuardado !== null) { 
+const preferenciasRecuperadas = JSON.parse(textoGuardado);
+
+console.log(preferenciasRecuperadas.vista); // "tarjetas" 
+}
+
+```
+
+## Debugging
+
+La **depuración** del código o *debugging* es uno de los procesos fundamentales que debe llevar a cabo cualquier programador. Todos los navegadores modernos tienen una herramienta de depuración integrada llamada *Developer Tools* o *DevTools*, según el navegador, y que se invoca pulsando la tecla *F12*.
+
+Otra forma no tan ecomendable para debugear código es utilizando los métodos `console.log()`, `console.table()` o `console.error()` para mostrar mensajes en la consola del navegador:
+
+```javascript
+const datos = [
+ { nombre: "Ana", edad: 25 }, 
+ { nombre: "Luis", edad: 30 }];
+
+console.table(datos);
+
+``` 
 
 ### Panel de Developer Tools
 
 En la **consola** podemos escribir los comandos y presionar *Enter* para ejecutar. Después de que se ejecuta una sentencia, el resultado se muestra debajo.
 
-Por ejemplo, aquí 1+2 da el resultado 3, mientras que la llamada a función hello("debugger") no devuelve nada, con lo que el resultado será undefined:
+Por ejemplo, aquí 1+2 da el resultado 3, mientras que la llamada a función hello("debugger") no devuelve nada, con lo que el resultado será *undefined*:
 
 ![ ](media/cf33829388fe45b423e3257c189c86a8.png)
 
-Al abrir el panel de depuración deberemos de acceder a la pestaña *Sources* y seleccionar nuestro fichero *js* para ver el código a debugear incluida la consola. Al hacer clic en la línea podemos poner breakpoints al igual que hacíamos en Netbeans.
+También podemos ejecutar funciones y examinar los valores de las variables.
+
+Al abrir el panel de depuración deberemos de acceder a la pestaña *Sources* y seleccionar nuestro fichero *js* para ver el código a debugear incluida la consola. Al hacer clic en la línea podemos poner **breakpoints** al igual que hacíamos en Netbeans.
 
 ![](media/518736f9f1666ef2a2d9a873bf8d0b10.jpeg)
 
@@ -911,7 +1079,7 @@ Una vez llegado al breakpoint o pausando el código podemos utilizar los botones
 
 ![](media/29685190ff97a29dd5e86c555386fb06.png)
 
-También podemos pausar el código utilizando el comando **debugger**, así:
+También podemos pausar el código utilizando el comando `debugger`, así:
 
 ```javascript
 function hello(name) { 
@@ -923,63 +1091,5 @@ say(phrase);
 }
 ```
 
-> Este comando solo funciona cuando el panel de depuración esté abierto, de otro modo el navegador lo ignorará.
-
-
-## Almacenamiento local en el navegador
-
-En las aplicaciones web modernas, a menudo es necesario **guardar información** en el navegador del usuario para poder reutilizarla más adelante sin necesidad de un servidor o base de datos.
-
-Para este propósito, JavaScript proporciona el localStorage, que permite almacenar datos de forma persistente en el navegador.
-Los datos almacenados en localStorage:
-
-- Permanecen guardados incluso si se cierra el navegador.
-- No tienen fecha de caducidad.
-- Son específicos del navegador y del sitio web.
-- Solo pueden almacenar **cadenas de texto** (*strings*).
-
-Por este motivo, cuando queremos guardar **objetos o arrays**, debemos convertirlos previamente a *JSON*.
-
-
-| Método                               | Descripción                  |
-| ------------------------------------ | ---------------------------- |
-| `localStorage.setItem(clave, valor)` | Guarda un valor              |
-| `localStorage.getItem(clave)`        | Recupera un valor            |
-| `localStorage.removeItem(clave)`     | Elimina un elemento          |
-| `localStorage.clear()`               | Borra todo el almacenamiento |
-
-```javascript
-//Guardar datos simples 
-localStorage.setItem("nombre", "Ana"); 
-
-//Recuperar el dato: 
-let nombre = localStorage.getItem("nombre"); 
-console.log(nombre); // "Ana" 
-
-//Eliminarlo: 
-localStorage.removeItem("nombre");
-```
-
-Como `localStorage` solo almacena texto, es necesario usar JSON.
-
-```javascript
-const usuario = { 
-    nombre: "Carlos", 
-    edad: 25, 
-    curso: "2º DAW" 
-}; 
-
-// Convertimos el objeto a JSON 
-localStorage.setItem("usuario", JSON.stringify(usuario));
-```
-Por ejemplo, para guardar una lista:
-
-```javascript
-const lenguajes = ["Java", "JavaScript", "Python"]; 
-// Guardamos el array 
-localStorage.setItem("lenguajes", JSON.stringify(lenguajes));
-```
-
-> ⚠️ `localStorage` no es seguro para datos sensibles y no sustituye a una base de datos. Es ideal para prácticas, prototipos y aprendizaje. En aplicaciones reales se usa junto con *APIs* y el *backend*.
-
+> 👉 Este comando solo funciona cuando el panel de depuración esté abierto, de otro modo el navegador lo ignorará.
 
